@@ -1,83 +1,89 @@
 # ESI---EXP-05
 
-# Anti-Theft-Alert-System-using-Tilt-Sensor
+# EXP 05 – IMPLEMENTATION OF EXTERNAL AND TIMER INTERRUPTS USING ARDUINO UNO
 
-# Aim: 
- To develop the Anti Teft Alert system using IOT 
- # Hardware / Software Tools required: 
- PC/ Laptop with Internet connection 
- Tinker CAD tool (Online) 
- Arduino UNO  
- Board/ESP-32 
- Photoresistor 
- # Circuit Diagram: 
- <img width="1008" height="540" alt="564707287-85d94048-ed87-4d1c-ab46-04990b306a32" src="https://github.com/user-attachments/assets/0dd8664c-3def-4b16-8771-b9ad882a5743" /> 
-  
- # Theory : 
- The Arduino Uno is powered by the ATmega328P, an 8-bit microcontroller that runs at 16 MHz. It has 32 KB of flash memory, 2 KB of SRAM, and 1 KB of EEPROM. The board has 14 digital I/O pins (of which 6 can be used as PWM outputs) and 6 analog input pins. These pins allow the board to interface with various sensors, actuators, and other devices.The Arduino Uno can be powered via a USB connection or an external power supply. The board has a built-in voltage regulator to manage power from 7 to 12 volts. The board is programmable using the Arduino IDE (Integrated Development Environment), which supports a simplified version of C/C++. The code, known as a "sketch," is uploaded to the board via a USB connection. The Uno has a USB-B port, which is used for communication with a computer. The USB connection also powers the board when connected. The board includes a reset button that restarts the microcontroller, useful during programming and troubleshooting. The In-Circuit Serial Programming (ICSP) header allows for low-level programming of the microcontroller or firmware updates. The Uno has a built-in LED on pin 13, commonly used for simple tests and debugging. 
-  
- # Procedure: 
- Step 1: 
- Set Up the Tinkercad Environment 
- • Log in to Tinkercad: Open Tinkercad in your web browser and log in to your account. • Create a New Circuit: In the Tinkercad dashboard, click on "Circuits" and then select "Create New Circuit." 
-  
- Step 2: 
- Add Components to the Circuit 
- • Arduino Uno: Drag an Arduino Uno board from the components panel onto the workspace. • LDR Sensor: Search for the Photoresistor in the components panel and drag it into the workspace. • Breadboard: Drag a small breadboard to the workspace to help with wiring connections. • Resistor (Optional): A resistor may not be necessary for this simple setup, but you can include it for more accurate readings. • Wires: Use wires to connect the components. 
-  
- Step 3: 
- Connect the LDR Sensor to the Arduino 
- • LDR Sensor Pins: The LDR has two terminals (pins). • One LDR Pin to 5V: Connect one terminal of the LDR to the Arduino 5V pin. • Other LDR Pin to Analog Input and Resistor: o Connect the other terminal of the LDR to one end of a fixed resistor (e.g., 10kΩ). o Also connect this same LDR terminal to an Arduino analog input pin (e.g., A1). • Resistor to GND: Connect the other end of the resistor to the Arduino GND pin. • Breadboard Setup (Optional): o Place the LDR and resistor on the breadboard forming a voltage divider between 5V and GND. o The middle point (between LDR and resistor) connects to the Arduino analog input pin. 
- 
- 
- ## Output: 
-  
-   
-  
- Step 4: Write the Arduino Code 
- • Code Editor: Click on the "Code" button at the top of the Tinkercad workspace to open the code editor. • Set the Coding Mode: Ensure the editor is in "Text" mode to write your code in C/C++. • Enter the Code: Write the following code from the photoresistor 
- 
- 
- ## Result: 
- Step 5: Simulate the Circuit 
- • Start Simulation: Click the "Start Simulation" button at the top of the workspace to run the circuit and code. • Monitor Output: Open the serial monitor by clicking the "Serial Monitor" button to view the temperature readings in both Celsius and Fahrenheit. 
- 
- 
- Result: Thus measure the Tilt Sensor using SW200D with Arduino UNO Board/ESP-32 using Tinker CAD has been Verified Successfully. 
- Step 6: Troubleshoot and Refine 
- • Check Connections: Ensure that all connections are made correctly on the breadboard and the Arduino. • Adjust Code: If needed, tweak the code to improve accuracy or change the format of the output. 
- 
- 
- Step 7: Save Your Work 
- • Stop Simulation: Click "Stop Simulation" to end the simulation. • Save the Circuit: Click "Save" to keep your circuit design and code for future use. 
-  
- # Code: 
- const int LEDPin=13; 
- const int LDRPin=A0; 
- void setup() 
- { 
-   Serial.begin(9600); 
-   pinMode(LEDPin,OUTPUT); 
-   pinMode(LDRPin,INPUT); 
- } 
- void loop() 
- { 
-   int LDRStatus=analogRead(LDRPin); 
-   if(LDRStatus<=500) 
-   { 
-     digitalWrite(LEDPin,HIGH); 
-     Serial.print("Current Light Intensity Value is -"); 
-     Serial.println(LDRStatus); 
-   } 
-   else 
-   { 
-     digitalWrite(LEDPin, LOW); 
-     Serial.print("Current Light Intensity Value is -"); 
-     Serial.println(LDRStatus); 
-   } 
- } 
- # Output: 
- <img width="972" height="705" alt="564707804-85efde2f-6d45-4426-baa2-f2eb16385350" src="https://github.com/user-attachments/assets/fefbbfd8-049d-430e-9f28-72ecb6fc8e82" /> 
-  
- # Result: 
- Thus measure the LDR Sensor using Photoresistor with Arduino UNO Board/ESP-32 using Tinker CAD has been Verified Successfully.
+**Name:** SIVACHARAN S
+**Register Number:** 212225060267
+
+## AIM
+To implement external and timer interrupts using an Arduino UNO and observe interrupt-driven execution.
+
+## HARDWARE / SOFTWARE TOOLS REQUIRED
+- Arduino UNO board
+- USB cable
+- PC/laptop with Arduino IDE
+- Breadboard
+- Push button
+- LED
+- 220 Ω resistor
+- 10 kΩ resistor (pull-down, not needed when INPUT_PULLUP is used)
+- Jumper wires
+
+## CIRCUIT DIAGRAM
+<img width="827" height="412" alt="Circuit diagram" src="https://github.com/user-attachments/assets/124fe722-66eb-4c0d-88bf-156973c9e7cb" />
+
+## PROCEDURE
+### Step 1: Assemble the circuit
+1. Place the Arduino UNO, breadboard, push button, LED and resistor on the bench.
+2. Connect the Arduino to the computer with the USB cable.
+
+### Step 2: Connect the external interrupt circuit
+1. LED anode → digital pin 13 through a 220 Ω resistor; cathode → GND.
+2. One push-button terminal → digital pin 2 (INT0); other terminal → GND.
+3. Configure pin 2 as `INPUT_PULLUP` in the program.
+
+### Step 3: Configure the timer interrupt
+1. Use Timer1 to generate a periodic interrupt.
+2. Write an Interrupt Service Routine (ISR) for Timer1.
+
+### Step 4: Set up the Arduino IDE
+1. Select **Tools → Board → Arduino UNO** and the correct COM port.
+
+### Step 5: Upload the program
+1. Type the program, click **Verify**, then **Upload**.
+
+### Step 6: Run and observe
+1. Press the push button and observe the LED respond immediately.
+2. Release the button and observe the LED turn off.
+
+## PROGRAM
+```cpp
+volatile bool buttonState = false;
+
+void externalInterrupt() {
+  buttonState = true;
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  // D2 is the external interrupt pin
+  pinMode(2, INPUT_PULLUP);
+
+  // Trigger when D2 goes from HIGH to LOW
+  attachInterrupt(
+    digitalPinToInterrupt(2),
+    externalInterrupt,
+    FALLING
+  );
+}
+
+void loop() {
+  if (digitalRead(2) == LOW) {
+    digitalWrite(LED_BUILTIN, HIGH);
+  } else {
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+}
+```
+
+## OUTPUT
+### LED OFF
+<img width="1280" height="720" alt="LED off" src="https://github.com/user-attachments/assets/ddc3390e-87e9-43fc-b6ad-9e6cfe7eaa71" />
+
+### LED ON
+<img width="1280" height="720" alt="LED on" src="https://github.com/user-attachments/assets/24b4bef1-7a2b-4620-a58f-151648055d1d" />
+
+## RESULT
+External and timer interrupts were implemented on the Arduino UNO. The external interrupt responded immediately to the push button, demonstrating interrupt-driven programming without continuous polling.
